@@ -1,6 +1,6 @@
 // Offline support for the home-screen app. The game is one HTML file: get the newest copy when online,
 // fall back to the saved one when offline. Server calls (Apps Script, Firebase) are never cached.
-const CACHE = 'dynastyball-v3';
+const CACHE = 'dynastyball-v4';
 const FILES = ['./', 'index.html', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))); self.clients.claim(); });
